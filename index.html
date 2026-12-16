@@ -169,7 +169,7 @@ const materias=[
 
 let estado={
 semestre:6,
-nombre:"Camila Estudiante",
+nombre:"Camila",
 campus:"Hispano",
 matricula:"000000000",
 datos:{}
@@ -189,6 +189,7 @@ total:"51"
 try{
 const anterior=localStorage.getItem("proyectoUVM");
 if(anterior)estado=JSON.parse(anterior);
+if(estado.nombre==="Camila Estudiante")estado.nombre="Camila";
 }catch(e){}
 
 const contenido=document.getElementById("contenido");
@@ -283,7 +284,7 @@ ${s}° semestre
 `).join("")}
 </select>
 
-<label>Nombre de demostración</label>
+<label>Nombre (ejemplo)</label>
 <input value="${escapar(estado.nombre)}"
 oninput="estado.nombre=this.value;guardar()">
 
@@ -691,12 +692,10 @@ ${datosCredencial.foto
 
 <div class="datos-credencial">
 
-<div class="tipo-estudiante">
-Estudiante
-</div>
+
 
 <div class="nombre-credencial">
-Camila Estudiante
+${escapar(estado.nombre)}
 </div>
 
 <div class="programa">
@@ -754,6 +753,9 @@ onclick="credencial()">←</button>
 <div class="encabezado-nuevo">
 Editar credencial
 </div>
+
+<label>Nombre (ejemplo)</label>
+<input class="campo-credencial" id="nombreCredencial" maxlength="80" value="${escapar(estado.nombre)}">
 
 <label>Foto de perfil</label>
 
@@ -814,6 +816,9 @@ lector.readAsDataURL(archivo);
 }
 
 function guardarCredencial(){
+
+estado.nombre=document.getElementById("nombreCredencial").value.trim()||"Camila";
+guardar();
 
 datosCredencial.matricula=
 document.getElementById("matriculaCredencial")
