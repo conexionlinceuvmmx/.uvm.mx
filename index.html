@@ -89,6 +89,73 @@ Menu
 </button>
 </nav>
 
+
+  
+<style>
+.aviso{display:none!important}
+.pantalla-nueva{padding:12px 0 30px}
+.regresar{border:0;background:none;font-size:30px;color:#10101c;padding:0 0 20px;cursor:pointer}
+.encabezado-nuevo{font-size:25px;font-weight:800;margin:10px 0 24px}
+.credencial-demo{border-radius:17px;overflow:hidden;background:#f7e7e8;text-align:center}
+.credencial-rojo{background:#ce1035;color:white;padding:24px 10px 45px;font-size:40px;font-weight:900}
+.circulo-rojo{background:#ce1035;width:115px;height:115px;border-radius:50%;margin:-57px auto 20px}
+.datos-credencial{padding:8px 18px 25px}
+.tipo-estudiante{color:#a51d37;font-size:18px;font-weight:700}
+.nombre-credencial{font-size:24px;font-weight:800;margin:10px 0 4px}
+.programa{font-size:16px;line-height:1.4}
+.qr-demo{background:white;border-radius:16px;width:175px;height:175px;margin:22px auto;display:flex;align-items:center;justify-content:center}
+.marca-demo{background:#fff;color:#a51d37;border:2px solid #a51d37;padding:10px;font-size:15px;font-weight:800;margin:15px 0}
+.numero-demo{font-size:20px;font-weight:750}
+.vigencia{font-size:13px;color:#666;margin-top:5px}
+.actualizacion{font-size:12px;text-align:center;color:#666;margin-top:15px}
+.ayuda-icono{position:relative;width:100px;height:85px;margin:25px auto}
+.globo-uno{position:absolute;left:0;top:0;width:65px;height:65px;border-radius:50%;background:#8c3cf0;color:white;font-size:43px;font-weight:bold;display:grid;place-items:center;z-index:2;border:3px solid #fafafa}
+.globo-dos{position:absolute;right:0;bottom:0;width:57px;height:57px;border-radius:50%;background:#c9a1ff}
+.pregunta-ayuda{text-align:center;font-size:19px;font-weight:800;margin:25px 0}
+.opcion-cae{display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:750;padding:19px 16px;border:1.5px solid #d5d5d5;border-radius:17px;margin-bottom:9px}
+.frecuentes{border:1.5px solid #d5d5d5;border-radius:17px;padding:0 16px}
+.frecuente{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 0;border-bottom:1px solid #d5d5d5;font-size:16px;font-weight:750}
+.frecuente:last-child{border:0}
+.opcion-menu{display:flex;align-items:center;gap:13px;padding:12px 8px;font-size:16px;font-weight:750;cursor:pointer}
+.icono-menu{width:23px;height:23px;flex-shrink:0}
+</style>
+
+
+
+<style>
+.foto-credencial{
+width:115px;
+height:115px;
+border-radius:50%;
+object-fit:cover;
+background:#ce1035;
+border:3px solid white;
+}
+
+.editar-credencial{
+border:0;
+background:#eeeeee;
+color:#444;
+padding:10px 20px;
+border-radius:12px;
+margin-top:15px;
+cursor:pointer;
+}
+
+.campo-credencial{
+display:block;
+width:100%;
+box-sizing:border-box;
+padding:12px;
+margin:8px 0 18px;
+border:1px solid #ccc;
+border-radius:10px;
+font-size:16px;
+}
+</style>
+
+
+
 <script>
 const materias=[
 ["Física IV (Área II)","08:00","08:59","66-F102"],
@@ -349,39 +416,8 @@ contenido.innerHTML=`
 window.scrollTo(0,0);
 }
 
-inicio();
-</script>
-  
-<style>
-.aviso{display:none!important}
-.pantalla-nueva{padding:12px 0 30px}
-.regresar{border:0;background:none;font-size:30px;color:#10101c;padding:0 0 20px;cursor:pointer}
-.encabezado-nuevo{font-size:25px;font-weight:800;margin:10px 0 24px}
-.credencial-demo{border-radius:17px;overflow:hidden;background:#f7e7e8;text-align:center}
-.credencial-rojo{background:#ce1035;color:white;padding:24px 10px 45px;font-size:40px;font-weight:900}
-.circulo-rojo{background:#ce1035;width:115px;height:115px;border-radius:50%;margin:-57px auto 20px}
-.datos-credencial{padding:8px 18px 25px}
-.tipo-estudiante{color:#a51d37;font-size:18px;font-weight:700}
-.nombre-credencial{font-size:24px;font-weight:800;margin:10px 0 4px}
-.programa{font-size:16px;line-height:1.4}
-.qr-demo{background:white;border-radius:16px;width:175px;height:175px;margin:22px auto;display:flex;align-items:center;justify-content:center}
-.marca-demo{background:#fff;color:#a51d37;border:2px solid #a51d37;padding:10px;font-size:15px;font-weight:800;margin:15px 0}
-.numero-demo{font-size:20px;font-weight:750}
-.vigencia{font-size:13px;color:#666;margin-top:5px}
-.actualizacion{font-size:12px;text-align:center;color:#666;margin-top:15px}
-.ayuda-icono{position:relative;width:100px;height:85px;margin:25px auto}
-.globo-uno{position:absolute;left:0;top:0;width:65px;height:65px;border-radius:50%;background:#8c3cf0;color:white;font-size:43px;font-weight:bold;display:grid;place-items:center;z-index:2;border:3px solid #fafafa}
-.globo-dos{position:absolute;right:0;bottom:0;width:57px;height:57px;border-radius:50%;background:#c9a1ff}
-.pregunta-ayuda{text-align:center;font-size:19px;font-weight:800;margin:25px 0}
-.opcion-cae{display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:750;padding:19px 16px;border:1.5px solid #d5d5d5;border-radius:17px;margin-bottom:9px}
-.frecuentes{border:1.5px solid #d5d5d5;border-radius:17px;padding:0 16px}
-.frecuente{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 0;border-bottom:1px solid #d5d5d5;font-size:16px;font-weight:750}
-.frecuente:last-child{border:0}
-.opcion-menu{display:flex;align-items:center;gap:13px;padding:12px 8px;font-size:16px;font-weight:750;cursor:pointer}
-.icono-menu{width:23px;height:23px;flex-shrink:0}
-</style>
 
-<script>
+
 
 const inicioOriginal=inicio;
 const configuracionOriginal=menu;
@@ -405,73 +441,6 @@ inicioOriginal();
 
 function flechaRegresar(){
 return '<button class="regresar" onclick="inicio()">←</button>';
-}
-
-function credencial(){
-
-cambiarPantalla(1,false);
-
-contenido.innerHTML=`
-<div class="pantalla-nueva">
-
-${flechaRegresar()}
-
-<div class="credencial-demo">
-
-<div class="credencial-rojo">UVM</div>
-
-<div class="circulo-rojo"></div>
-
-<div class="datos-credencial">
-
-<div class="marca-demo">
-MUESTRA ESCOLAR<br>
-SIN VALIDEZ OFICIAL
-</div>
-
-<div class="tipo-estudiante">
-Estudiante
-</div>
-
-<div class="nombre-credencial">
-Camila Estudiante
-</div>
-
-<div class="programa">
-Bachillerato - Preparatoria Unam<br>
-Campus de demostración
-</div>
-
-<div class="qr-demo">
-
-<img
-src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fcamistarly.github.io%2Fproyecto-uvm%2F"
-alt="Código QR del proyecto escolar"
-style="width:145px;height:145px">
-
-</div>
-
-<p style="font-size:12px;color:#666">
-QR del proyecto escolar
-</p>
-
-<div class="numero-demo">
-DEMO-0000
-</div>
-
-<div class="vigencia">
-VIGENCIA: Ejemplo académico
-</div>
-
-</div>
-</div>
-
-<div class="actualizacion">
-◷ Credencial ilustrativa
-</div>
-
-</div>
-`;
 }
 
 function cae(){
@@ -676,43 +645,8 @@ cae();
 
 };
 
-inicio();
 
-</script>
 
-<style>
-.foto-credencial{
-width:115px;
-height:115px;
-border-radius:50%;
-object-fit:cover;
-background:#ce1035;
-border:3px solid white;
-}
-
-.editar-credencial{
-border:0;
-background:#eeeeee;
-color:#444;
-padding:10px 20px;
-border-radius:12px;
-margin-top:15px;
-cursor:pointer;
-}
-
-.campo-credencial{
-display:block;
-width:100%;
-box-sizing:border-box;
-padding:12px;
-margin:8px 0 18px;
-border:1px solid #ccc;
-border-radius:10px;
-font-size:16px;
-}
-</style>
-
-<script>
 
 let datosCredencial={
 foto:"",
@@ -727,7 +661,7 @@ datosCredencial=JSON.parse(guardado);
 }
 }catch(e){}
 
-credencial=function(){
+function credencial(){
 
 cambiarPantalla(1,false);
 
@@ -749,7 +683,7 @@ UVM
 <div style="margin:-57px auto 20px">
 
 ${datosCredencial.foto
-?`<img class="foto-credencial" src="${datosCredencial.foto}">`
+?`<img class="foto-credencial" src="${escapar(datosCredencial.foto)}">`
 :`<div class="circulo-rojo" style="margin:0 auto"></div>`}
 
 </div>
@@ -786,8 +720,8 @@ ${escapar(datosCredencial.matricula)}
 VIGENCIA: ${escapar(fecha)}
 </div>
 
-<p style="font-size:12px;color:#666;margin-top:20px">
-Muestra sin validez oficial
+<p style="font-size:14px;font-weight:700;color:#555;margin-top:20px">
+MUESTRA SIN VALIDEZ OFICIAL
 </p>
 
 </div>
@@ -805,7 +739,7 @@ onclick="editarCredencial()">
 </div>
 `;
 
-};
+}
 
 function editarCredencial(){
 
@@ -862,14 +796,18 @@ alert("Selecciona una imagen menor a 2 MB.");
 return;
 }
 
+const botonGuardar=document.querySelector('button[onclick="guardarCredencial()"]');
+if(botonGuardar)botonGuardar.disabled=true;
 const lector=new FileReader();
 
 lector.onload=function(){
 
 datosCredencial.foto=lector.result;
+if(botonGuardar)botonGuardar.disabled=false;
 
 };
 
+lector.onerror=function(){if(botonGuardar)botonGuardar.disabled=false;alert("No se pudo leer la foto.");};
 lector.readAsDataURL(archivo);
 
 }
@@ -898,7 +836,8 @@ credencial();
 
 }
 
-</script>
 
+inicio();
+</script>
 </body>
 </html>
