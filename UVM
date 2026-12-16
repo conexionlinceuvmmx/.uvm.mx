@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Proyecto UVM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fafafa;color:#10101c;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header{position:sticky;top:0;background:#fafafa;padding:22px 16px 15px;z-index:10}
+.superior{display:flex;align-items:center;justify-content:space-between}
+.logo{color:#dc202b;font-size:48px;font-weight:900;letter-spacing:-3px}
+.perfil{background:#dc202b;color:white;width:39px;height:39px;border-radius:50%;display:grid;place-items:center}
+.saludo{font-size:18px;margin-top:24px}
+.aviso{font-size:11px;color:#666;margin-top:8px}
+main{padding:0 16px 110px}
+.tarjeta{border:1.5px solid #d5d5d5;border-radius:17px;padding:17px;margin-bottom:17px}
+.titulo{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:750;margin-bottom:10px;cursor:pointer}
+.subtitulo{font-size:13px}
+.fecha{font-size:15px;font-weight:bold;margin-bottom:9px}
+.materia{background:#e77e82;padding:10px 8px;margin:8px 0;border-radius:9px;font-size:15px;font-weight:700;line-height:1.25;cursor:pointer}
+.estadisticas{display:flex;justify-content:space-around;text-align:center;gap:8px}
+.estadisticas div{flex:1;font-size:13px}
+.estadisticas strong{display:block;font-size:21px;margin-bottom:3px}
+nav{position:fixed;bottom:0;left:0;width:100%;background:#fafafa;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:15px 0 calc(18px + env(safe-area-inset-bottom));z-index:20}
+nav button{border:none;background:transparent;color:#10101c;font-size:12px;cursor:pointer}
+nav svg{display:block;width:25px;height:25px;margin:0 auto 7px;fill:none;stroke:#666;stroke-width:2}
+nav button.activo svg{stroke:#dc202b}
+label{display:block;margin-top:12px;font-weight:bold;font-size:13px}
+input,select{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:16px;margin-top:5px;background:white}
+.boton{border:none;border-radius:8px;padding:12px;background:#dc202b;color:white;font-weight:bold;margin-top:12px;cursor:pointer}
+.secundario{background:#ededed;color:#333}
+.editor{border:1px solid #ddd;border-radius:12px;padding:12px;margin:15px 0}
+.fila{display:flex;gap:10px}
+.fila>div{flex:1;min-width:0}
+</style>
+</head>
+<body>
+
+<header>
+<div class="superior">
+<div class="logo">UVM</div>
+<div style="display:flex;gap:15px;align-items:center">
+<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#10101c" stroke-width="2">
+<path d="M18 8a6 6 0 0 0-12 0c0 8-3 8-3 10h18c0-2-3-2-3-10M10 21h4"/>
+<circle cx="21" cy="3" r="3" fill="#dc202b" stroke="none"/>
+</svg>
+<div class="perfil">CE</div>
+</div>
+</div>
+<div class="saludo">¡Hola, <strong id="nombre"></strong>!</div>
+<div class="aviso">Proyecto escolar · Prototipo no oficial</div>
+</header>
+
+<main id="contenido"></main>
+
+<nav>
+<button class="activo" onclick="inicio()">
+<svg viewBox="0 0 24 24">
+<path d="m2 11 10-9 10 9M5 9v13h5v-8h4v8h5V9"/>
+</svg>
+Home
+</button>
+
+<button onclick="seccion('Credencial')">
+<svg viewBox="0 0 24 24">
+<rect x="2" y="4" width="20" height="16"/>
+<circle cx="8" cy="10" r="2"/>
+<path d="M4 17c0-5 8-5 8 0M14 9h5M14 13h5M14 17h5"/>
+</svg>
+Credencial
+</button>
+
+<button onclick="seccion('CAE')">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"/>
+<path d="M9 8a3 3 0 1 1 4 3c-1 1-1 2-1 3M12 17v1"/>
+</svg>
+CAE
+</button>
+
+<button onclick="menu()">
+<svg viewBox="0 0 24 24">
+<path d="M3 5h18M3 12h18M3 19h18"/>
+</svg>
+Menu
+</button>
+</nav>
+
+<script>
+const materias=[
+["Física IV (Área II)","08:00","08:59","66-F102"],
+["Biología V (Área II)","09:00","09:59","66-A001"],
+["Matemáticas VI (Área II)","10:00","10:59","66-F102"],
+["Literatura Mexicana e Iberoamericana","11:30","12:29","66-F102"],
+["Psicología","12:30","13:29","66-F102"],
+["Inglés VI","13:30","14:29","66-F102"],
+["Química IV (Área II)","14:30","15:29","66-A003"]
+];
+
+let estado={
+semestre:6,
+nombre:"Camila Estudiante",
+campus:"Hispano",
+matricula:"000000000",
+datos:{}
+};
+
+for(let s of [4,5,6]){
+estado.datos[s]={
+fecha:"Miércoles 16 de diciembre",
+materias:s===6?materias.map(m=>[...m]):[],
+avance:s===6?"72.22":"0",
+promedio:s===6?"9.85":"0",
+aprobadas:s===6?"25":"0",
+total:"51"
+};
+}
+
+try{
+const anterior=localStorage.getItem("proyectoUVM");
+if(anterior)estado=JSON.parse(anterior);
+}catch(e){}
+
+const contenido=document.getElementById("contenido");
+
+function guardar(){
+try{
+localStorage.setItem("proyectoUVM",JSON.stringify(estado));
+}catch(e){}
+}
+
+function escapar(texto){
+return String(texto).replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[c]);
+}
+
+function actual(){
+return estado.datos[estado.semestre];
+}
+
+function inicio(){
+guardar();
+document.getElementById("nombre").textContent=estado.nombre;
+const d=actual();
+
+contenido.innerHTML=`
+<div class="tarjeta">
+<div class="titulo" onclick="menu()">
+Preparatoria Unam <span>❯</span>
+</div>
+<div class="subtitulo">
+Campus ${escapar(estado.campus)} - Matrícula ${escapar(estado.matricula)}
+</div>
+</div>
+
+<div class="tarjeta">
+<div class="titulo" onclick="editarAgenda()">
+Agenda <span>❯</span>
+</div>
+<div class="fecha">${escapar(d.fecha)}</div>
+
+${d.materias.map((m,i)=>`
+<div class="materia" onclick="editarAgenda(${i})">
+${escapar(m[0])}<br>
+${escapar(m[1])}h - ${escapar(m[2])}h , Salón ${escapar(m[3])}
+</div>
+`).join("")}
+
+${d.materias.length===0?'<p>Presiona Agenda para agregar materias.</p>':''}
+</div>
+
+<div class="tarjeta">
+<div class="titulo" onclick="editarAvance()">
+Avance académico <span>❯</span>
+</div>
+
+<div class="estadisticas" onclick="editarAvance()">
+<div>
+<strong>${escapar(d.avance)}%</strong>
+Avance<br>académico
+</div>
+<div>
+<strong>${escapar(d.promedio)}</strong>
+Promedio<br>general
+</div>
+<div>
+<strong>${escapar(d.aprobadas)}/${escapar(d.total)}</strong>
+Materias<br>aprobadas
+</div>
+</div>
+</div>
+`;
+
+window.scrollTo(0,0);
+}
+
+function menu(){
+contenido.innerHTML=`
+<div class="tarjeta">
+<h2>Configuración</h2>
+
+<label>Semestre</label>
+<select onchange="estado.semestre=Number(this.value);guardar()">
+${[4,5,6].map(s=>`
+<option value="${s}" ${s===estado.semestre?"selected":""}>
+${s}° semestre
+</option>
+`).join("")}
+</select>
+
+<label>Nombre de demostración</label>
+<input value="${escapar(estado.nombre)}"
+oninput="estado.nombre=this.value;guardar()">
+
+<label>Campus</label>
+<input value="${escapar(estado.campus)}"
+oninput="estado.campus=this.value;guardar()">
+
+<label>Matrícula de demostración</label>
+<input value="${escapar(estado.matricula)}"
+oninput="estado.matricula=this.value;guardar()">
+
+<button class="boton" onclick="inicio()">
+Guardar y volver
+</button>
+
+<button class="boton secundario" onclick="editarAgenda()">
+Editar agenda
+</button>
+
+<button class="boton secundario" onclick="editarAvance()">
+Editar avance académico
+</button>
+</div>
+`;
+window.scrollTo(0,0);
+}
+
+function editarAgenda(indice){
+const d=actual();
+
+contenido.innerHTML=`
+<div class="tarjeta">
+<h2>Agenda · ${estado.semestre}° semestre</h2>
+
+<label>Fecha</label>
+<input value="${escapar(d.fecha)}"
+oninput="actual().fecha=this.value;guardar()">
+
+${d.materias.map((m,i)=>`
+<div class="editor" id="materia${i}">
+<label>Materia ${i+1}</label>
+<input value="${escapar(m[0])}"
+oninput="actual().materias[${i}][0]=this.value;guardar()">
+
+<div class="fila">
+<div>
+<label>Hora de inicio</label>
+<input type="time" value="${escapar(m[1])}"
+onchange="actual().materias[${i}][1]=this.value;guardar()">
+</div>
+
+<div>
+<label>Hora de término</label>
+<input type="time" value="${escapar(m[2])}"
+onchange="actual().materias[${i}][2]=this.value;guardar()">
+</div>
+</div>
+
+<label>Salón</label>
+<input value="${escapar(m[3])}"
+oninput="actual().materias[${i}][3]=this.value;guardar()">
+
+<button class="boton secundario"
+onclick="actual().materias.splice(${i},1);guardar();editarAgenda()">
+Eliminar materia
+</button>
+</div>
+`).join("")}
+
+<button class="boton secundario" onclick="agregarMateria()">
++ Agregar materia
+</button>
+
+<button class="boton" onclick="inicio()">
+Guardar cambios
+</button>
+</div>
+`;
+
+if(Number.isInteger(indice)){
+document.getElementById("materia"+indice)?.scrollIntoView({block:"center"});
+}else{
+window.scrollTo(0,0);
+}
+}
+
+function agregarMateria(){
+actual().materias.push(["Nueva materia","08:00","08:59",""]);
+guardar();
+editarAgenda(actual().materias.length-1);
+}
+
+function editarAvance(){
+const d=actual();
+
+const campos=[
+["avance","Avance académico (%)"],
+["promedio","Promedio general"],
+["aprobadas","Materias aprobadas"],
+["total","Total de materias"]
+];
+
+contenido.innerHTML=`
+<div class="tarjeta">
+<h2>Avance académico</h2>
+
+${campos.map(([clave,titulo])=>`
+<label>${titulo}</label>
+<input type="number" step="any"
+value="${escapar(d[clave])}"
+oninput="actual()['${clave}']=this.value;guardar()">
+`).join("")}
+
+<button class="boton" onclick="inicio()">
+Guardar cambios
+</button>
+</div>
+`;
+window.scrollTo(0,0);
+}
+
+function seccion(titulo){
+contenido.innerHTML=`
+<div class="tarjeta">
+<h2>${escapar(titulo)}</h2>
+<p>Sección ilustrativa del proyecto escolar.</p>
+<button class="boton" onclick="inicio()">Volver</button>
+</div>
+`;
+window.scrollTo(0,0);
+}
+
+inicio();
+</script>
+</body>
+</html>
