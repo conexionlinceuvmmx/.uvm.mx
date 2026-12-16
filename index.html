@@ -680,5 +680,225 @@ inicio();
 
 </script>
 
+<style>
+.foto-credencial{
+width:115px;
+height:115px;
+border-radius:50%;
+object-fit:cover;
+background:#ce1035;
+border:3px solid white;
+}
+
+.editar-credencial{
+border:0;
+background:#eeeeee;
+color:#444;
+padding:10px 20px;
+border-radius:12px;
+margin-top:15px;
+cursor:pointer;
+}
+
+.campo-credencial{
+display:block;
+width:100%;
+box-sizing:border-box;
+padding:12px;
+margin:8px 0 18px;
+border:1px solid #ccc;
+border-radius:10px;
+font-size:16px;
+}
+</style>
+
+<script>
+
+let datosCredencial={
+foto:"",
+matricula:"DEMO-0000",
+vigencia:"2026-12-31"
+};
+
+try{
+const guardado=localStorage.getItem("credencialDemo");
+if(guardado){
+datosCredencial=JSON.parse(guardado);
+}
+}catch(e){}
+
+credencial=function(){
+
+cambiarPantalla(1,false);
+
+const fecha=datosCredencial.vigencia
+.split("-").reverse().join("/");
+
+contenido.innerHTML=`
+
+<div class="pantalla-nueva">
+
+${flechaRegresar()}
+
+<div class="credencial-demo">
+
+<div class="credencial-rojo">
+UVM
+</div>
+
+<div style="margin:-57px auto 20px">
+
+${datosCredencial.foto
+?`<img class="foto-credencial" src="${datosCredencial.foto}">`
+:`<div class="circulo-rojo" style="margin:0 auto"></div>`}
+
+</div>
+
+<div class="datos-credencial">
+
+<div class="tipo-estudiante">
+Estudiante
+</div>
+
+<div class="nombre-credencial">
+Camila Estudiante
+</div>
+
+<div class="programa">
+Bachillerato - Preparatoria Unam<br>
+Campus de demostración
+</div>
+
+<div class="qr-demo">
+
+<img
+src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=Credencial%20de%20demostracion%20para%20un%20proyecto%20academico.%20Sin%20validez%20oficial."
+alt="Código QR de demostración"
+style="width:145px;height:145px">
+
+</div>
+
+<div class="numero-demo">
+${escapar(datosCredencial.matricula)}
+</div>
+
+<div class="vigencia">
+VIGENCIA: ${escapar(fecha)}
+</div>
+
+<p style="font-size:12px;color:#666;margin-top:20px">
+Muestra sin validez oficial
+</p>
+
+</div>
+</div>
+
+<div style="text-align:center">
+
+<button class="editar-credencial"
+onclick="editarCredencial()">
+✎ Editar credencial
+</button>
+
+</div>
+
+</div>
+`;
+
+};
+
+function editarCredencial(){
+
+contenido.innerHTML=`
+
+<div class="pantalla-nueva">
+
+<button class="regresar"
+onclick="credencial()">←</button>
+
+<div class="encabezado-nuevo">
+Editar credencial
+</div>
+
+<label>Foto de perfil</label>
+
+<input class="campo-credencial"
+type="file"
+accept="image/*"
+onchange="cambiarFotoCredencial(this)">
+
+<label>Matrícula de demostración</label>
+
+<input class="campo-credencial"
+id="matriculaCredencial"
+maxlength="20"
+value="${escapar(datosCredencial.matricula.replace(/^DEMO-/,""))}">
+
+<label>Vigencia de demostración</label>
+
+<input class="campo-credencial"
+id="vigenciaCredencial"
+type="date"
+value="${escapar(datosCredencial.vigencia)}">
+
+<button class="boton"
+onclick="guardarCredencial()">
+Guardar cambios
+</button>
+
+</div>
+`;
+
+}
+
+function cambiarFotoCredencial(input){
+
+const archivo=input.files[0];
+
+if(!archivo)return;
+
+if(archivo.size>2000000){
+alert("Selecciona una imagen menor a 2 MB.");
+return;
+}
+
+const lector=new FileReader();
+
+lector.onload=function(){
+
+datosCredencial.foto=lector.result;
+
+};
+
+lector.readAsDataURL(archivo);
+
+}
+
+function guardarCredencial(){
+
+datosCredencial.matricula=
+"DEMO-"+document.getElementById("matriculaCredencial")
+.value.trim().replace(/^DEMO-/i,"");
+
+datosCredencial.vigencia=
+document.getElementById("vigenciaCredencial")
+.value||"2026-12-31";
+
+try{
+localStorage.setItem(
+"credencialDemo",
+JSON.stringify(datosCredencial)
+);
+}catch(e){
+alert("No se pudieron guardar los cambios.");
+return;
+}
+
+credencial();
+
+}
+
+</script>
+
 </body>
 </html>
