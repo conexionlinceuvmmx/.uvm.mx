@@ -351,5 +351,334 @@ window.scrollTo(0,0);
 
 inicio();
 </script>
+  
+<style>
+.aviso{display:none!important}
+.pantalla-nueva{padding:12px 0 30px}
+.regresar{border:0;background:none;font-size:30px;color:#10101c;padding:0 0 20px;cursor:pointer}
+.encabezado-nuevo{font-size:25px;font-weight:800;margin:10px 0 24px}
+.credencial-demo{border-radius:17px;overflow:hidden;background:#f7e7e8;text-align:center}
+.credencial-rojo{background:#ce1035;color:white;padding:24px 10px 45px;font-size:40px;font-weight:900}
+.circulo-rojo{background:#ce1035;width:115px;height:115px;border-radius:50%;margin:-57px auto 20px}
+.datos-credencial{padding:8px 18px 25px}
+.tipo-estudiante{color:#a51d37;font-size:18px;font-weight:700}
+.nombre-credencial{font-size:24px;font-weight:800;margin:10px 0 4px}
+.programa{font-size:16px;line-height:1.4}
+.qr-demo{background:white;border-radius:16px;width:175px;height:175px;margin:22px auto;display:flex;align-items:center;justify-content:center}
+.marca-demo{background:#fff;color:#a51d37;border:2px solid #a51d37;padding:10px;font-size:15px;font-weight:800;margin:15px 0}
+.numero-demo{font-size:20px;font-weight:750}
+.vigencia{font-size:13px;color:#666;margin-top:5px}
+.actualizacion{font-size:12px;text-align:center;color:#666;margin-top:15px}
+.ayuda-icono{position:relative;width:100px;height:85px;margin:25px auto}
+.globo-uno{position:absolute;left:0;top:0;width:65px;height:65px;border-radius:50%;background:#8c3cf0;color:white;font-size:43px;font-weight:bold;display:grid;place-items:center;z-index:2;border:3px solid #fafafa}
+.globo-dos{position:absolute;right:0;bottom:0;width:57px;height:57px;border-radius:50%;background:#c9a1ff}
+.pregunta-ayuda{text-align:center;font-size:19px;font-weight:800;margin:25px 0}
+.opcion-cae{display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:750;padding:19px 16px;border:1.5px solid #d5d5d5;border-radius:17px;margin-bottom:9px}
+.frecuentes{border:1.5px solid #d5d5d5;border-radius:17px;padding:0 16px}
+.frecuente{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 0;border-bottom:1px solid #d5d5d5;font-size:16px;font-weight:750}
+.frecuente:last-child{border:0}
+.opcion-menu{display:flex;align-items:center;gap:13px;padding:12px 8px;font-size:16px;font-weight:750;cursor:pointer}
+.icono-menu{width:23px;height:23px;flex-shrink:0}
+</style>
+
+<script>
+
+const inicioOriginal=inicio;
+const configuracionOriginal=menu;
+const agendaOriginal=editarAgenda;
+const avanceOriginal=editarAvance;
+
+function cambiarPantalla(indice,mostrarHeader){
+document.querySelector("header").style.display=mostrarHeader?"":"none";
+
+document.querySelectorAll("nav button").forEach((b,i)=>{
+b.classList.toggle("activo",i===indice);
+});
+
+window.scrollTo(0,0);
+}
+
+inicio=function(){
+cambiarPantalla(0,true);
+inicioOriginal();
+};
+
+function flechaRegresar(){
+return '<button class="regresar" onclick="inicio()">←</button>';
+}
+
+function credencial(){
+
+cambiarPantalla(1,false);
+
+contenido.innerHTML=`
+<div class="pantalla-nueva">
+
+${flechaRegresar()}
+
+<div class="credencial-demo">
+
+<div class="credencial-rojo">UVM</div>
+
+<div class="circulo-rojo"></div>
+
+<div class="datos-credencial">
+
+<div class="marca-demo">
+MUESTRA ESCOLAR<br>
+SIN VALIDEZ OFICIAL
+</div>
+
+<div class="tipo-estudiante">
+Estudiante
+</div>
+
+<div class="nombre-credencial">
+Camila Estudiante
+</div>
+
+<div class="programa">
+Bachillerato - Preparatoria Unam<br>
+Campus de demostración
+</div>
+
+<div class="qr-demo">
+
+<img
+src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fcamistarly.github.io%2Fproyecto-uvm%2F"
+alt="Código QR del proyecto escolar"
+style="width:145px;height:145px">
+
+</div>
+
+<p style="font-size:12px;color:#666">
+QR del proyecto escolar
+</p>
+
+<div class="numero-demo">
+DEMO-0000
+</div>
+
+<div class="vigencia">
+VIGENCIA: Ejemplo académico
+</div>
+
+</div>
+</div>
+
+<div class="actualizacion">
+◷ Credencial ilustrativa
+</div>
+
+</div>
+`;
+}
+
+function cae(){
+
+cambiarPantalla(2,false);
+
+const solicitudes=[
+"Aclaración de Saldo",
+"Ajuste de Cartera",
+"Alta de Cartera",
+"Servicio Social Programa Presencial",
+"Feria de Titulación y Certificación 2026 Programa Online"
+];
+
+contenido.innerHTML=`
+
+<div class="pantalla-nueva">
+
+${flechaRegresar()}
+
+<div class="encabezado-nuevo">
+Centro de ayuda al estudiante
+</div>
+
+<div class="ayuda-icono">
+<div class="globo-dos"></div>
+<div class="globo-uno">?</div>
+</div>
+
+<div class="pregunta-ayuda">
+¿En qué podemos ayudarte?
+</div>
+
+<div class="opcion-cae">
+Mis Solicitudes <span>❯</span>
+</div>
+
+<div class="opcion-cae">
+Nueva solicitud <span>❯</span>
+</div>
+
+<h3>Solicitudes frecuentes:</h3>
+
+<div class="frecuentes">
+
+${solicitudes.map(s=>`
+<div class="frecuente">
+<span>${s}</span>
+<span>❯</span>
+</div>
+`).join("")}
+
+</div>
+
+<p class="actualizacion">
+Sin conexión a servicios oficiales
+</p>
+
+</div>
+`;
+}
+
+const opcionesMenu=[
+
+["Inicio","home","inicio()"],
+
+["Avance académico","school","editarAvance()"],
+
+["Materias","list","editarAgenda()"],
+
+["UVM Store","image",""],
+
+["Bolsa de trabajo","image",""],
+
+["Reinscripciones","image",""],
+
+["Boleta de calificaciones","file",""],
+
+["Pagos y Estado de cuenta","file",""],
+
+["Agenda","calendar","editarAgenda()"],
+
+["Biblioteca virtual","book",""],
+
+["Información del estudiante","user",""],
+
+["Registro de información Fiscal","bank",""],
+
+["Recursos digitales","book",""],
+
+["Configuración","settings","abrirConfiguracion()"],
+
+["Términos y condiciones","file",""],
+
+["CAE","help","cae()"]
+
+];
+
+const dibujosMenu={
+
+home:'<path d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/>',
+
+school:'<path d="m2 8 10-5 10 5-10 5-10-5M6 10v7l6 3 6-3v-7M22 8v10"/>',
+
+list:'<rect x="3" y="4" width="18" height="16"/><path d="M3 10h18M3 15h18M8 4v16"/>',
+
+image:'<circle cx="12" cy="12" r="10"/><path d="m5 17 5-7 4 5 3-3 3 5"/><circle cx="16" cy="7" r="1"/>',
+
+file:'<path d="M5 2h9l5 5v15H5zM14 2v6h5M8 15l3 3 5-6"/>',
+
+calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/><circle cx="15" cy="16" r="3"/>',
+
+book:'<path d="M12 5C8 2 4 3 2 4v16c4-2 7-1 10 1 3-2 6-3 10-1V4c-4-2-7-1-10 1zM12 5v16"/>',
+
+user:'<circle cx="12" cy="7" r="4"/><path d="M4 22v-3c0-6 16-6 16 0v3z"/>',
+
+bank:'<path d="m2 7 10-5 10 5zM5 10v9M12 10v9M19 10v9M2 22h20"/>',
+
+settings:'<path d="m9 2 6 0 1 4 4 1 2 5-3 3 1 4-5 3-3-3-4 2-4-4 1-4-3-3 3-5 4 1z"/><circle cx="12" cy="12" r="4"/>',
+
+help:'<circle cx="12" cy="12" r="10"/><path d="M9 8a3 3 0 1 1 4 3c-1 1-1 2-1 3M12 17v1"/>'
+
+};
+
+function iconoMenu(tipo){
+
+return '<svg class="icono-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+dibujosMenu[tipo]+'</svg>';
+
+}
+
+menu=function(){
+
+cambiarPantalla(3,false);
+
+contenido.innerHTML=`
+
+<div class="pantalla-nueva">
+
+${flechaRegresar()}
+
+<div class="encabezado-nuevo">
+Menú
+</div>
+
+${opcionesMenu.map(([nombre,tipo,accion])=>`
+
+<div class="opcion-menu" onclick="${accion}">
+
+${iconoMenu(tipo)}
+
+<span>${nombre}</span>
+
+${nombre==="Configuración"?'<span style="margin-left:auto">⌄</span>':""}
+
+</div>
+
+`).join("")}
+
+<p class="actualizacion">
+Proyecto escolar
+</p>
+
+</div>
+`;
+};
+
+function abrirConfiguracion(){
+
+cambiarPantalla(3,true);
+
+configuracionOriginal();
+
+}
+
+editarAgenda=function(indice){
+
+cambiarPantalla(0,true);
+
+agendaOriginal(indice);
+
+};
+
+editarAvance=function(){
+
+cambiarPantalla(0,true);
+
+avanceOriginal();
+
+};
+
+seccion=function(titulo){
+
+if(titulo==="Credencial"){
+
+credencial();
+
+}else if(titulo==="CAE"){
+
+cae();
+
+}
+
+};
+
+inicio();
+
+</script>
+
 </body>
 </html>
